@@ -4,344 +4,192 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PINKY GAMING | Official Website</title>
+<meta name="theme-color" content="#09000d">
+<title>PINKY GAMING | Official Gaming Platform</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
+:root{
+ --pink:#ff168e;
+ --purple:#a020f0;
+ --bg:#09000d;
+ --card:#190d20;
+ --muted:#b9a9bd;
+ --border:#48213f;
 }
-
-body {
-  background: #080810;
-  color: white;
-  font-family: Arial, sans-serif;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
 }
-
-:root {
-  --pink: #ff1493;
-  --purple: #9b00ff;
-  --dark: #10101c;
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+ position:sticky;top:0;z-index:50;
+ background:#120819;
+ border-bottom:1px solid var(--border);
+ padding:15px 5%;
+ display:flex;align-items:center;
+ justify-content:space-between;
 }
-
-header {
-  background: #11111d;
-  padding: 18px 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  border-bottom: 1px solid #ff149355;
+.logo{
+ font-size:22px;font-weight:900;
+ color:var(--pink);
+ text-shadow:0 0 12px #ff168e77;
 }
-
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-  color: var(--pink);
-  text-shadow: 0 0 12px var(--pink);
+.logo span{color:white}
+nav{display:flex;gap:20px}
+nav a{
+ color:white;text-decoration:none;
+ font-size:13px;font-weight:bold;
 }
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 18px;
-  font-size: 13px;
+nav a:hover{color:var(--pink)}
+.menu{
+ display:none;background:var(--pink);
+ border:0;color:white;padding:9px 13px;
+ border-radius:7px;font-size:20px;
 }
-
-nav a:hover {
-  color: var(--pink);
+.container{width:90%;max-width:1150px;margin:auto}
+.hero{
+ min-height:490px;padding:80px 15px;
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ text-align:center;
+ background:
+ radial-gradient(ellipse at center,#4a1046 0%,#190b23 42%,#09000d 78%);
 }
-
-.hero {
-  min-height: 550px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 35px 15px;
-  background:
-  radial-gradient(ellipse at center, #3b073c 0%, #11101e 45%, #080810 80%);
+.hero h1{
+ font-size:clamp(38px,9vw,76px);
+ color:var(--pink);
+ text-shadow:0 0 18px #ff168e,0 0 35px #ff168e66;
+ margin-bottom:15px;
 }
-
-.hero h1 {
-  font-size: clamp(40px, 9vw, 75px);
-  color: var(--pink);
-  text-shadow: 0 0 15px #ff1493, 0 0 35px #ff1493;
-  margin-bottom: 20px;
+.hero h2{font-size:23px;margin-bottom:15px}
+.hero p{color:#d4c4d8;line-height:1.8;max-width:600px}
+.btn{
+ display:inline-block;border:0;
+ background:var(--pink);color:white;
+ padding:13px 23px;border-radius:8px;
+ font-weight:bold;text-decoration:none;
+ margin-top:18px;
+ box-shadow:0 0 15px #ff168e44;
 }
-
-.hero h2 {
-  font-size: 25px;
-  margin-bottom: 15px;
+.btn:hover{background:var(--purple)}
+.outline{
+ background:transparent;border:1px solid var(--pink);
+ color:var(--pink);box-shadow:none;
 }
-
-.hero p {
-  color: #c9c9d5;
-  line-height: 1.8;
-  max-width: 550px;
+section{padding:55px 0}
+.section-title{
+ text-align:center;color:var(--pink);
+ font-size:28px;margin-bottom:28px;
 }
-
-.btn {
-  display: inline-block;
-  background: var(--pink);
-  color: white;
-  padding: 13px 28px;
-  border-radius: 30px;
-  text-decoration: none;
-  margin-top: 25px;
-  font-weight: bold;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 0 15px #ff149388;
-  transition: .3s;
+.about{text-align:center;background:#110a17}
+.about p{
+ color:#cbbdce;line-height:2;
+ max-width:750px;margin:auto;
 }
-
-.btn:hover {
-  background: var(--purple);
-  transform: scale(1.05);
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:15px;
 }
-
-section {
-  padding: 65px 7%;
+.stat{
+ background:var(--card);border:1px solid var(--border);
+ padding:22px 10px;border-radius:13px;text-align:center;
 }
-
-.section-title {
-  text-align: center;
-  font-size: 30px;
-  color: var(--pink);
-  margin-bottom: 35px;
-  text-shadow: 0 0 10px #ff149366;
+.stat strong{
+ display:block;color:var(--pink);
+ font-size:30px;margin:10px 0;
 }
-
-.about {
-  background: #10101c;
-  text-align: center;
+.stat small{color:var(--muted)}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:18px;
 }
-
-.about p {
-  max-width: 750px;
-  margin: auto;
-  color: #c8c8d0;
-  line-height: 2;
-  font-size: 16px;
+.card{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:14px;overflow:hidden;
 }
-
-.games {
-  background: #080810;
+.game-banner{
+ min-height:130px;display:flex;
+ align-items:center;justify-content:center;
+ font-size:45px;
+ background:linear-gradient(135deg,#4a0d43,#170b22);
 }
-
-.game-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 22px;
+.game-info{padding:18px}
+.game-info h3{color:var(--pink);margin-bottom:9px}
+.game-info p{font-size:13px;color:var(--muted);line-height:1.7}
+.game-info a{display:inline-block;margin-top:12px}
+.panel{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:14px;padding:20px;
 }
-
-.game-card {
-  background: #151523;
-  border: 1px solid #ff149344;
-  padding: 30px 20px;
-  text-align: center;
-  border-radius: 15px;
-  transition: .3s;
+.panel h3{color:var(--pink);margin-bottom:15px}
+.data-item{
+ border-bottom:1px solid #38213d;
+ padding:14px 4px;
 }
-
-.game-card:hover {
-  transform: translateY(-8px);
-  border-color: var(--pink);
-  box-shadow: 0 0 20px #ff149333;
+.data-item:last-child{border:0}
+.data-item p{color:var(--muted);font-size:13px;margin-top:6px}
+.empty{color:var(--muted);font-size:14px;line-height:1.8}
+.auth-section{background:#110a17}
+.auth-box{max-width:480px;margin:auto}
+.auth-box input{
+ display:block;width:100%;padding:14px;
+ margin:12px 0;background:#0e0712;
+ color:white;border:1px solid var(--border);
+ border-radius:8px;outline:none;
 }
-
-.game-icon {
-  font-size: 55px;
-  margin-bottom: 15px;
+.auth-box input:focus{border-color:var(--pink)}
+.auth-actions{display:flex;gap:10px;flex-wrap:wrap}
+.auth-actions button{flex:1}
+.status{
+ padding:13px;background:#100918;
+ border-radius:8px;margin:12px 0;
+ color:var(--muted);font-size:14px;
+ overflow-wrap:anywhere;
 }
-
-.game-card h3 {
-  color: var(--pink);
-  margin-bottom: 12px;
+.notice{
+ color:#e8b6d5;font-size:13px;
+ line-height:1.7;margin-top:12px;
 }
-
-.game-card p {
-  color: #bbb;
-  line-height: 1.7;
-  font-size: 14px;
+.contact{text-align:center}
+.contact p{color:var(--muted);line-height:2}
+.social a{
+ display:inline-block;padding:12px 16px;
+ margin:6px;background:#211329;
+ border:1px solid var(--border);
+ color:white;text-decoration:none;border-radius:8px;
 }
-
-.features {
-  background: #10101c;
+.social a:hover{background:var(--pink)}
+.clock{color:var(--pink);margin-top:22px;font-weight:bold}
+footer{
+ background:#050308;text-align:center;
+ padding:30px 12px;border-top:1px solid var(--border);
 }
-
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 18px;
-}
-
-.feature {
-  background: #191927;
-  border-radius: 12px;
-  padding: 25px 15px;
-  text-align: center;
-}
-
-.feature span {
-  font-size: 35px;
-}
-
-.feature h3 {
-  color: var(--pink);
-  margin: 12px 0;
-}
-
-.feature p {
-  color: #aaa;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.welcome {
-  text-align: center;
-  background: linear-gradient(120deg, #28052c, #10101c, #230523);
-}
-
-.welcome h2 {
-  font-size: 30px;
-  color: var(--pink);
-  margin-bottom: 20px;
-}
-
-.welcome p {
-  color: #ddd;
-  line-height: 2;
-}
-
-.news {
-  background: #080810;
-}
-
-.news-box {
-  max-width: 750px;
-  margin: auto;
-  background: #151523;
-  padding: 25px;
-  border-radius: 12px;
-  border-left: 4px solid var(--pink);
-}
-
-.news-box h3 {
-  color: var(--pink);
-  margin-bottom: 12px;
-}
-
-.news-box p {
-  color: #bbb;
-  line-height: 1.8;
-}
-
-.contact {
-  background: #10101c;
-  text-align: center;
-}
-
-.contact p {
-  color: #bbb;
-  line-height: 2;
-}
-
-.social {
-  margin-top: 20px;
-}
-
-.social a {
-  display: inline-block;
-  color: white;
-  text-decoration: none;
-  background: #202030;
-  padding: 12px 18px;
-  border-radius: 8px;
-  margin: 5px;
-  border: 1px solid #ff149355;
-}
-
-.social a:hover {
-  background: var(--pink);
-}
-
-.clock {
-  color: var(--pink);
-  margin-top: 20px;
-  font-size: 18px;
-  font-weight: bold;
-}
-
-footer {
-  background: #050509;
-  text-align: center;
-  padding: 28px 15px;
-  border-top: 1px solid #ff149344;
-}
-
-footer h2 {
-  color: var(--pink);
-  margin-bottom: 12px;
-}
-
-footer p {
-  color: #888;
-  font-size: 13px;
-  line-height: 2;
-}
-
-.menu-btn {
-  display: none;
-  background: none;
-  color: white;
-  border: none;
-  font-size: 25px;
-  cursor: pointer;
-}
-
-@media(max-width:650px) {
-  header {
-    padding: 15px 5%;
-  }
-
-  .menu-btn {
-    display: block;
-  }
-
-  nav {
-    display: none;
-    position: absolute;
-    top: 60px;
-    left: 0;
-    width: 100%;
-    background: #11111d;
-    padding: 15px;
-  }
-
-  nav.show {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  nav a {
-    margin: 0;
-  }
-
-  .hero {
-    min-height: 480px;
-  }
-
-  section {
-    padding: 50px 5%;
-  }
+footer h2{color:var(--pink);margin-bottom:10px}
+footer p{color:#938597;font-size:12px;line-height:2}
+#message{font-size:13px;margin-top:12px;line-height:1.6}
+.success{color:#69e6a0}
+.error{color:#ff789b}
+@media(max-width:700px){
+ .menu{display:block}
+ nav{
+  display:none;position:absolute;top:59px;
+  left:0;width:100%;padding:20px;
+  background:#120819;flex-direction:column;
+ }
+ nav.show{display:flex}
+ .grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr}
+ .hero{min-height:420px}
+ section{padding:42px 0}
 }
 </style>
 </head>
@@ -349,264 +197,464 @@ footer p {
 <body>
 
 <header>
-  <div class="logo">PINKY GAMING</div>
-
-  <button class="menu-btn" onclick="toggleMenu()">☰</button>
-
-  <nav id="navigation">
-    <a href="#home" onclick="closeMenu()">HOME</a>
-    <a href="#about" onclick="closeMenu()">ABOUT</a>
-    <a href="#games" onclick="closeMenu()">GAMES</a>
-    <a href="#features" onclick="closeMenu()">FEATURES</a>
-    <a href="#contact" onclick="closeMenu()">CONTACT</a>
-  </nav>
+ <div class="logo">PINKY <span>GAMING</span></div>
+ <button class="menu" onclick="toggleMenu()">☰</button>
+ <nav id="nav">
+  <a href="#home" onclick="closeMenu()">HOME</a>
+  <a href="#games" onclick="closeMenu()">GAMES</a>
+  <a href="#dashboard" onclick="closeMenu()">DASHBOARD</a>
+  <a href="#tournaments" onclick="closeMenu()">TOURNAMENTS</a>
+  <a href="#leaderboard" onclick="closeMenu()">LEADERBOARD</a>
+  <a href="#account" onclick="closeMenu()">ACCOUNT</a>
+  <a href="#contact" onclick="closeMenu()">CONTACT</a>
+ </nav>
 </header>
 
-<!-- HOME -->
+<main>
 
-<div class="hero" id="home">
+<section class="hero" id="home">
+ <h1>PINKY GAMING</h1>
+ <h2>HALO MIS PINKY 💖</h2>
+ <p>
+  Welcome to the official PINKY GAMING platform.
+  Explore games, connect with the gaming community
+  and stay updated with gaming news.
+ </p>
+ <a class="btn" href="#games">EXPLORE GAMES</a>
+ <div class="clock" id="clock">Loading time...</div>
+</section>
 
-  <h1>PINKY GAMING</h1>
-
-  <h2>HALO MIS PINKY</h2>
-
-  <p>
-    WELCOME TO THE OFFICIAL PINKY GAMING WEBSITE.
-    ENTER THE WORLD OF GAMING, FUN AND ENTERTAINMENT.
-  </p>
-
-  <a href="#games" class="btn">EXPLORE GAMES</a>
-
-  <div class="clock" id="clock">Loading Time...</div>
-
-</div>
-
-<!-- ABOUT -->
-
-<section class="about" id="about">
-
+<section class="about">
+ <div class="container">
   <h2 class="section-title">ABOUT PINKY GAMING</h2>
-
   <p>
-    Assalamualaikum Everyone!
-
-    Welcome to PINKY GAMING.
-
-    This is our official gaming website.
-    Our mission is to share gaming entertainment,
-    gaming updates and amazing gaming experiences.
-
-    Thank you for visiting our website.
-
-    HALO MIS PINKY!
+   Assalamualaikum Everyone! Welcome to PINKY GAMING.
+   This platform is created for gaming entertainment,
+   community updates, gaming information and fun.
+   Join our community and enjoy the gaming world.
+   HALO MIS PINKY!
   </p>
-
+ </div>
 </section>
 
-<!-- GAMES -->
+<section id="dashboard">
+ <div class="container">
+  <h2 class="section-title">GAMING DASHBOARD</h2>
+  <div class="stats">
+   <div class="stat">
+    <div>🎮</div>
+    <strong id="gameCount">4</strong>
+    <small>FEATURED GAMES</small>
+   </div>
+   <div class="stat">
+    <div>🏆</div>
+    <strong id="tournamentCount">...</strong>
+    <small>DATABASE TOURNAMENTS</small>
+   </div>
+   <div class="stat">
+    <div>⭐</div>
+    <strong id="playerCount">...</strong>
+    <small>LEADERBOARD RECORDS</small>
+   </div>
+  </div>
+  <p class="notice" id="dbStatus">Connecting to database...</p>
+ </div>
+</section>
 
-<section class="games" id="games">
-
+<section id="games">
+ <div class="container">
   <h2 class="section-title">OUR GAMES</h2>
+  <div class="grid">
 
-  <div class="game-grid">
-
-    <div class="game-card">
-      <div class="game-icon">🎯</div>
-      <h3>FREE FIRE</h3>
-      <p>
-        Welcome to the Free Fire gaming world.
-        Enjoy exciting gaming moments and fun.
-      </p>
-      <a class="btn"
-      href="https://ff.garena.com/">
-      VISIT GAME
-      </a>
+   <div class="card">
+    <div class="game-banner">🎯</div>
+    <div class="game-info">
+     <h3>FREE FIRE</h3>
+     <p>Explore Free Fire gaming and community content.</p>
+     <a class="btn" href="https://ff.garena.com/" target="_blank" rel="noopener">VISIT GAME</a>
     </div>
+   </div>
 
-    <div class="game-card">
-      <div class="game-icon">⛏️</div>
-      <h3>MINECRAFT</h3>
-      <p>
-        Explore, build and enjoy the Minecraft world.
-        Let your creativity shine.
-      </p>
-      <a class="btn"
-      href="https://www.minecraft.net/">
-      VISIT GAME
-      </a>
+   <div class="card">
+    <div class="game-banner">⛏️</div>
+    <div class="game-info">
+     <h3>MINECRAFT</h3>
+     <p>Explore, build and enjoy the Minecraft world.</p>
+     <a class="btn" href="https://www.minecraft.net/" target="_blank" rel="noopener">VISIT GAME</a>
     </div>
+   </div>
 
-    <div class="game-card">
-      <div class="game-icon">🏏</div>
-      <h3>CRICKET</h3>
-      <p>
-        Cricket gaming entertainment.
-        Enjoy the excitement of cricket.
-      </p>
+   <div class="card">
+    <div class="game-banner">🏏</div>
+    <div class="game-info">
+     <h3>CRICKET GAMES</h3>
+     <p>Enjoy cricket gaming and exciting moments.</p>
     </div>
+   </div>
 
-    <div class="game-card">
-      <div class="game-icon">🎮</div>
-      <h3>MORE GAMES</h3>
-      <p>
-        More gaming content coming soon
-        to PINKY GAMING.
-      </p>
+   <div class="card">
+    <div class="game-banner">🎮</div>
+    <div class="game-info">
+     <h3>MORE GAMES</h3>
+     <p>More gaming content will be added soon.</p>
     </div>
+   </div>
 
   </div>
-
+ </div>
 </section>
 
-<!-- FEATURES -->
-
-<section class="features" id="features">
-
-  <h2 class="section-title">OUR FEATURES</h2>
-
-  <div class="feature-grid">
-
-    <div class="feature">
-      <span>🎮</span>
-      <h3>GAMING</h3>
-      <p>Gaming entertainment and fun.</p>
-    </div>
-
-    <div class="feature">
-      <span>🔥</span>
-      <h3>UPDATES</h3>
-      <p>Latest website updates and news.</p>
-    </div>
-
-    <div class="feature">
-      <span>🌐</span>
-      <h3>ONLINE</h3>
-      <p>Visit our website anytime.</p>
-    </div>
-
-    <div class="feature">
-      <span>💖</span>
-      <h3>PINKY</h3>
-      <p>Welcome to our gaming community.</p>
-    </div>
-
+<section id="tournaments">
+ <div class="container">
+  <h2 class="section-title">TOURNAMENTS</h2>
+  <div class="panel">
+   <h3>COMMUNITY TOURNAMENTS</h3>
+   <div id="tournamentList" class="empty">
+    Loading tournament information...
+   </div>
+   <p class="notice">
+    Community gaming events only. No betting or cash wagering.
+   </p>
   </div>
-
+ </div>
 </section>
 
-<!-- WELCOME -->
-
-<section class="welcome">
-
-  <h2>HALO MIS PINKY 💖</h2>
-
-  <p>
-    YOU ARE WELCOME TO PINKY GAMING.
-
-    <br>
-
-    THANK YOU FOR VISITING OUR WEBSITE.
-
-    <br>
-
-    KEEP GAMING. KEEP ENJOYING.
-  </p>
-
-  <a href="#home" class="btn">BACK TO HOME</a>
-
-</section>
-
-<!-- NEWS -->
-
-<section class="news">
-
-  <h2 class="section-title">GAMING NEWS</h2>
-
-  <div class="news-box">
-
-    <h3>WELCOME TO PINKY GAMING</h3>
-
-    <p>
-      Our official website is now being created.
-      Stay connected for more gaming entertainment,
-      updates and new features.
-    </p>
-
+<section id="leaderboard">
+ <div class="container">
+  <h2 class="section-title">LEADERBOARD</h2>
+  <div class="panel">
+   <h3>TOP PLAYERS</h3>
+   <div id="leaderboardList" class="empty">
+    Loading leaderboard...
+   </div>
   </div>
-
+ </div>
 </section>
 
-<!-- CONTACT -->
+<section class="auth-section" id="account">
+ <div class="container">
+  <h2 class="section-title">PLAYER ACCOUNT</h2>
+  <div class="panel auth-box">
+   <h3>LOGIN / SIGNUP</h3>
+   <div class="status" id="userStatus">You are not logged in.</div>
 
-<section class="contact" id="contact">
+   <form id="authForm">
+    <input id="playerName" type="text" placeholder="Your display name (for signup)">
+    <input id="email" type="email" placeholder="Email address" required>
+    <input id="password" type="password" placeholder="Password (minimum 6 characters)" minlength="6" required>
+    <div class="auth-actions">
+     <button class="btn" type="submit" id="loginBtn">LOGIN</button>
+     <button class="btn outline" type="button" id="signupBtn">SIGN UP</button>
+    </div>
+   </form>
 
+   <button class="btn outline" id="logoutBtn" type="button" style="display:none;width:100%">
+    LOGOUT
+   </button>
+   <div id="message"></div>
+   <p class="notice">
+    Signup email confirmation may be required depending on your Supabase settings.
+    Never share your password with anyone.
+   </p>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container contact">
   <h2 class="section-title">CONTACT US</h2>
-
-  <p>
-    Thank you for visiting PINKY GAMING.
-
-    <br>
-
-    Stay connected with us.
-  </p>
-
+  <p>Thank you for visiting PINKY GAMING.</p>
+  <p>Stay connected with our gaming community.</p>
   <div class="social">
-
-    <a href="https://www.youtube.com/"
-    target="_blank">▶ YouTube</a>
-
-    <a href="https://www.instagram.com/"
-    target="_blank">📸 Instagram</a>
-
-    <a href="https://www.facebook.com/"
-    target="_blank">📘 Facebook</a>
-
+   <a href="https://www.youtube.com/" target="_blank" rel="noopener">▶ YouTube</a>
+   <a href="https://www.instagram.com/" target="_blank" rel="noopener">📸 Instagram</a>
+   <a href="https://www.facebook.com/" target="_blank" rel="noopener">📘 Facebook</a>
   </div>
-
+ </div>
 </section>
 
-<!-- FOOTER -->
+</main>
 
 <footer>
-
-  <h2>PINKY GAMING</h2>
-
-  <p>HALO MIS PINKY</p>
-
-  <p>GAMING • FUN • ENTERTAINMENT</p>
-
-  <p>
-    © 2026 PINKY GAMING.
-    ALL RIGHTS RESERVED.
-  </p>
-
-  <p>MADE WITH ❤️ FOR GAMERS</p>
-
+ <h2>PINKY GAMING</h2>
+ <p>HALO MIS PINKY 💖</p>
+ <p>GAMING • FUN • COMMUNITY</p>
+ <p>© 2026 PINKY GAMING. ALL RIGHTS RESERVED.</p>
+ <p>MADE WITH ❤️ FOR GAMERS</p>
 </footer>
 
 <script>
+// ====================================
+// SUPABASE CONNECTION
+// ====================================
 
-function toggleMenu() {
-  document.getElementById("navigation")
-  .classList.toggle("show");
+const SUPABASE_URL = "https://jnfyijzzlwnypeeqkeex.supabase.co";
+
+// Paste your Supabase Publishable Key between these quotes:
+const SUPABASE_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+let db = null;
+let currentUser = null;
+
+const messageBox = document.getElementById("message");
+
+function showMessage(message,type){
+ messageBox.textContent = message;
+ messageBox.className = type || "";
 }
 
-function closeMenu() {
-  document.getElementById("navigation")
-  .classList.remove("show");
+function toggleMenu(){
+ document.getElementById("nav").classList.toggle("show");
 }
 
-function updateClock() {
-  let now = new Date();
-
-  document.getElementById("clock").innerHTML =
-  now.toLocaleTimeString();
+function closeMenu(){
+ document.getElementById("nav").classList.remove("show");
 }
 
-setInterval(updateClock, 1000);
+function updateClock(){
+ document.getElementById("clock").textContent =
+  new Date().toLocaleTimeString();
+}
 updateClock();
+setInterval(updateClock,1000);
 
+function safeText(value){
+ return String(value ?? "").replace(/[&<>"']/g,function(ch){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[ch];
+ });
+}
+
+function displayValue(row,keys,fallback){
+ for(const key of keys){
+  if(row[key] !== undefined && row[key] !== null && row[key] !== ""){
+   return row[key];
+  }
+ }
+ return fallback;
+}
+
+// ====================================
+// AUTHENTICATION
+// ====================================
+
+function updateAccount(user){
+ currentUser = user || null;
+
+ const status = document.getElementById("userStatus");
+ const logout = document.getElementById("logoutBtn");
+ const form = document.getElementById("authForm");
+
+ if(user){
+  status.textContent = "Logged in: " + user.email;
+  logout.style.display = "block";
+  form.style.display = "none";
+ }else{
+  status.textContent = "You are not logged in.";
+  logout.style.display = "none";
+  form.style.display = "block";
+ }
+}
+
+async function signup(){
+ if(!db) return showMessage("Database connection is not ready.","error");
+
+ const name = document.getElementById("playerName").value.trim();
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+
+ if(!email || password.length < 6){
+  return showMessage("Enter a valid email and password of at least 6 characters.","error");
+ }
+
+ const {data,error} = await db.auth.signUp({
+  email:email,
+  password:password,
+  options:{
+   data:{display_name:name || "Player"}
+  }
+ });
+
+ if(error) return showMessage(error.message,"error");
+
+ if(data.session){
+  updateAccount(data.user);
+  showMessage("Signup successful! You are logged in.","success");
+ }else{
+  showMessage("Signup request successful. Check your email if confirmation is enabled.","success");
+ }
+}
+
+async function login(){
+ if(!db) return showMessage("Database connection is not ready.","error");
+
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+
+ if(!email || !password){
+  return showMessage("Enter your email and password.","error");
+ }
+
+ const {data,error} = await db.auth.signInWithPassword({
+  email:email,
+  password:password
+ });
+
+ if(error) return showMessage(error.message,"error");
+
+ updateAccount(data.user);
+ showMessage("Login successful! Welcome to PINKY GAMING.","success");
+}
+
+async function logout(){
+ if(!db) return;
+ const {error} = await db.auth.signOut();
+
+ if(error) return showMessage(error.message,"error");
+
+ updateAccount(null);
+ showMessage("You have logged out.","success");
+}
+
+document.getElementById("authForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ login();
+});
+
+document.getElementById("signupBtn").addEventListener("click",signup);
+document.getElementById("logoutBtn").addEventListener("click",logout);
+
+// ====================================
+// DATABASE DATA
+// ====================================
+
+async function loadCounts(){
+ const status = document.getElementById("dbStatus");
+
+ const [tournaments,players] = await Promise.all([
+  db.from("tournaments").select("*",{count:"exact",head:true}),
+  db.from("leaderboard").select("*",{count:"exact",head:true})
+ ]);
+
+ if(tournaments.error || players.error){
+  status.textContent = "Database connected, but some table permissions or queries need checking.";
+  status.className = "notice error";
+  return;
+ }
+
+ document.getElementById("tournamentCount").textContent = tournaments.count ?? 0;
+ document.getElementById("playerCount").textContent = players.count ?? 0;
+ status.textContent = "Database connected successfully.";
+ status.className = "notice success";
+}
+
+async function loadTournaments(){
+ const target = document.getElementById("tournamentList");
+
+ const {data,error} = await db
+  .from("tournaments")
+  .select("*")
+  .limit(20);
+
+ if(error){
+  target.textContent = "Tournament data could not be loaded. Check database permissions.";
+  return;
+ }
+
+ if(!data || data.length === 0){
+  target.textContent = "No tournaments have been added yet.";
+  return;
+ }
+
+ target.innerHTML = data.map(function(row){
+  const name = displayValue(row,["name","title","tournament_name"],"Community Tournament");
+  const details = displayValue(row,["description","details"],"Community gaming event.");
+  const date = displayValue(row,["date","start_date","created_at"],"Date not announced");
+
+  return `
+   <div class="data-item">
+    <strong>${safeText(name)}</strong>
+    <p>${safeText(details)}</p>
+    <p>Date: ${safeText(date)}</p>
+   </div>
+  `;
+ }).join("");
+}
+
+async function loadLeaderboard(){
+ const target = document.getElementById("leaderboardList");
+
+ const {data,error} = await db
+  .from("leaderboard")
+  .select("*")
+  .limit(30);
+
+ if(error){
+  target.textContent = "Leaderboard data could not be loaded. Check database permissions.";
+  return;
+ }
+
+ if(!data || data.length === 0){
+  target.textContent = "No leaderboard records available yet.";
+  return;
+ }
+
+ target.innerHTML = data.map(function(row,index){
+  const name = displayValue(row,["player_name","username","name"],"Player");
+  const points = displayValue(row,["points","score"],"—");
+
+  return `
+   <div class="data-item">
+    <strong>🏅 ${index+1}. ${safeText(name)}</strong>
+    <p>Points: ${safeText(points)}</p>
+   </div>
+  `;
+ }).join("");
+}
+
+// ====================================
+// START WEBSITE
+// ====================================
+
+async function startWebsite(){
+ if(
+  SUPABASE_KEY === "sb_publishable_GmmvfFh3LtJkvG0xI24tww_Dp5guCwA" ||
+  !SUPABASE_KEY
+ ){
+  document.getElementById("dbStatus").textContent =
+   "Add your Supabase Publishable Key in the code to connect the database.";
+  document.getElementById("dbStatus").className = "notice error";
+  document.getElementById("tournamentList").textContent = "Database connection not configured.";
+  document.getElementById("leaderboardList").textContent = "Database connection not configured.";
+  return;
+ }
+
+ try{
+  db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+  const {data,error} = await db.auth.getSession();
+
+  if(error) throw error;
+
+  updateAccount(data.session ? data.session.user : null);
+
+  db.auth.onAuthStateChange(function(event,session){
+   updateAccount(session ? session.user : null);
+  });
+
+  await Promise.all([
+   loadCounts(),
+   loadTournaments(),
+   loadLeaderboard()
+  ]);
+
+ }catch(error){
+  document.getElementById("dbStatus").textContent =
+   "Connection problem: " + error.message;
+  document.getElementById("dbStatus").className = "notice error";
+ }
+}
+
+startWebsite();
 </script>
 
 </body>
