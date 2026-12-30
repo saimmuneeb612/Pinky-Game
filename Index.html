@@ -1,0 +1,613 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PINKY GAMING | Official Website</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #080810;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+:root {
+  --pink: #ff1493;
+  --purple: #9b00ff;
+  --dark: #10101c;
+}
+
+header {
+  background: #11111d;
+  padding: 18px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #ff149355;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: var(--pink);
+  text-shadow: 0 0 12px var(--pink);
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 13px;
+}
+
+nav a:hover {
+  color: var(--pink);
+}
+
+.hero {
+  min-height: 550px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 35px 15px;
+  background:
+  radial-gradient(ellipse at center, #3b073c 0%, #11101e 45%, #080810 80%);
+}
+
+.hero h1 {
+  font-size: clamp(40px, 9vw, 75px);
+  color: var(--pink);
+  text-shadow: 0 0 15px #ff1493, 0 0 35px #ff1493;
+  margin-bottom: 20px;
+}
+
+.hero h2 {
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #c9c9d5;
+  line-height: 1.8;
+  max-width: 550px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--pink);
+  color: white;
+  padding: 13px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  margin-top: 25px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 15px #ff149388;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: var(--purple);
+  transform: scale(1.05);
+}
+
+section {
+  padding: 65px 7%;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 30px;
+  color: var(--pink);
+  margin-bottom: 35px;
+  text-shadow: 0 0 10px #ff149366;
+}
+
+.about {
+  background: #10101c;
+  text-align: center;
+}
+
+.about p {
+  max-width: 750px;
+  margin: auto;
+  color: #c8c8d0;
+  line-height: 2;
+  font-size: 16px;
+}
+
+.games {
+  background: #080810;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.game-card {
+  background: #151523;
+  border: 1px solid #ff149344;
+  padding: 30px 20px;
+  text-align: center;
+  border-radius: 15px;
+  transition: .3s;
+}
+
+.game-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--pink);
+  box-shadow: 0 0 20px #ff149333;
+}
+
+.game-icon {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+.game-card h3 {
+  color: var(--pink);
+  margin-bottom: 12px;
+}
+
+.game-card p {
+  color: #bbb;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.features {
+  background: #10101c;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+}
+
+.feature {
+  background: #191927;
+  border-radius: 12px;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+.feature span {
+  font-size: 35px;
+}
+
+.feature h3 {
+  color: var(--pink);
+  margin: 12px 0;
+}
+
+.feature p {
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.welcome {
+  text-align: center;
+  background: linear-gradient(120deg, #28052c, #10101c, #230523);
+}
+
+.welcome h2 {
+  font-size: 30px;
+  color: var(--pink);
+  margin-bottom: 20px;
+}
+
+.welcome p {
+  color: #ddd;
+  line-height: 2;
+}
+
+.news {
+  background: #080810;
+}
+
+.news-box {
+  max-width: 750px;
+  margin: auto;
+  background: #151523;
+  padding: 25px;
+  border-radius: 12px;
+  border-left: 4px solid var(--pink);
+}
+
+.news-box h3 {
+  color: var(--pink);
+  margin-bottom: 12px;
+}
+
+.news-box p {
+  color: #bbb;
+  line-height: 1.8;
+}
+
+.contact {
+  background: #10101c;
+  text-align: center;
+}
+
+.contact p {
+  color: #bbb;
+  line-height: 2;
+}
+
+.social {
+  margin-top: 20px;
+}
+
+.social a {
+  display: inline-block;
+  color: white;
+  text-decoration: none;
+  background: #202030;
+  padding: 12px 18px;
+  border-radius: 8px;
+  margin: 5px;
+  border: 1px solid #ff149355;
+}
+
+.social a:hover {
+  background: var(--pink);
+}
+
+.clock {
+  color: var(--pink);
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+footer {
+  background: #050509;
+  text-align: center;
+  padding: 28px 15px;
+  border-top: 1px solid #ff149344;
+}
+
+footer h2 {
+  color: var(--pink);
+  margin-bottom: 12px;
+}
+
+footer p {
+  color: #888;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  color: white;
+  border: none;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+@media(max-width:650px) {
+  header {
+    padding: 15px 5%;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background: #11111d;
+    padding: 15px;
+  }
+
+  nav.show {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav a {
+    margin: 0;
+  }
+
+  .hero {
+    min-height: 480px;
+  }
+
+  section {
+    padding: 50px 5%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">PINKY GAMING</div>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+  <nav id="navigation">
+    <a href="#home" onclick="closeMenu()">HOME</a>
+    <a href="#about" onclick="closeMenu()">ABOUT</a>
+    <a href="#games" onclick="closeMenu()">GAMES</a>
+    <a href="#features" onclick="closeMenu()">FEATURES</a>
+    <a href="#contact" onclick="closeMenu()">CONTACT</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+
+  <h1>PINKY GAMING</h1>
+
+  <h2>HALO MIS PINKY</h2>
+
+  <p>
+    WELCOME TO THE OFFICIAL PINKY GAMING WEBSITE.
+    ENTER THE WORLD OF GAMING, FUN AND ENTERTAINMENT.
+  </p>
+
+  <a href="#games" class="btn">EXPLORE GAMES</a>
+
+  <div class="clock" id="clock">Loading Time...</div>
+
+</div>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+  <h2 class="section-title">ABOUT PINKY GAMING</h2>
+
+  <p>
+    Assalamualaikum Everyone!
+
+    Welcome to PINKY GAMING.
+
+    This is our official gaming website.
+    Our mission is to share gaming entertainment,
+    gaming updates and amazing gaming experiences.
+
+    Thank you for visiting our website.
+
+    HALO MIS PINKY!
+  </p>
+
+</section>
+
+<!-- GAMES -->
+
+<section class="games" id="games">
+
+  <h2 class="section-title">OUR GAMES</h2>
+
+  <div class="game-grid">
+
+    <div class="game-card">
+      <div class="game-icon">🎯</div>
+      <h3>FREE FIRE</h3>
+      <p>
+        Welcome to the Free Fire gaming world.
+        Enjoy exciting gaming moments and fun.
+      </p>
+      <a class="btn"
+      href="https://ff.garena.com/">
+      VISIT GAME
+      </a>
+    </div>
+
+    <div class="game-card">
+      <div class="game-icon">⛏️</div>
+      <h3>MINECRAFT</h3>
+      <p>
+        Explore, build and enjoy the Minecraft world.
+        Let your creativity shine.
+      </p>
+      <a class="btn"
+      href="https://www.minecraft.net/">
+      VISIT GAME
+      </a>
+    </div>
+
+    <div class="game-card">
+      <div class="game-icon">🏏</div>
+      <h3>CRICKET</h3>
+      <p>
+        Cricket gaming entertainment.
+        Enjoy the excitement of cricket.
+      </p>
+    </div>
+
+    <div class="game-card">
+      <div class="game-icon">🎮</div>
+      <h3>MORE GAMES</h3>
+      <p>
+        More gaming content coming soon
+        to PINKY GAMING.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features" id="features">
+
+  <h2 class="section-title">OUR FEATURES</h2>
+
+  <div class="feature-grid">
+
+    <div class="feature">
+      <span>🎮</span>
+      <h3>GAMING</h3>
+      <p>Gaming entertainment and fun.</p>
+    </div>
+
+    <div class="feature">
+      <span>🔥</span>
+      <h3>UPDATES</h3>
+      <p>Latest website updates and news.</p>
+    </div>
+
+    <div class="feature">
+      <span>🌐</span>
+      <h3>ONLINE</h3>
+      <p>Visit our website anytime.</p>
+    </div>
+
+    <div class="feature">
+      <span>💖</span>
+      <h3>PINKY</h3>
+      <p>Welcome to our gaming community.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- WELCOME -->
+
+<section class="welcome">
+
+  <h2>HALO MIS PINKY 💖</h2>
+
+  <p>
+    YOU ARE WELCOME TO PINKY GAMING.
+
+    <br>
+
+    THANK YOU FOR VISITING OUR WEBSITE.
+
+    <br>
+
+    KEEP GAMING. KEEP ENJOYING.
+  </p>
+
+  <a href="#home" class="btn">BACK TO HOME</a>
+
+</section>
+
+<!-- NEWS -->
+
+<section class="news">
+
+  <h2 class="section-title">GAMING NEWS</h2>
+
+  <div class="news-box">
+
+    <h3>WELCOME TO PINKY GAMING</h3>
+
+    <p>
+      Our official website is now being created.
+      Stay connected for more gaming entertainment,
+      updates and new features.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+  <h2 class="section-title">CONTACT US</h2>
+
+  <p>
+    Thank you for visiting PINKY GAMING.
+
+    <br>
+
+    Stay connected with us.
+  </p>
+
+  <div class="social">
+
+    <a href="https://www.youtube.com/"
+    target="_blank">▶ YouTube</a>
+
+    <a href="https://www.instagram.com/"
+    target="_blank">📸 Instagram</a>
+
+    <a href="https://www.facebook.com/"
+    target="_blank">📘 Facebook</a>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <h2>PINKY GAMING</h2>
+
+  <p>HALO MIS PINKY</p>
+
+  <p>GAMING • FUN • ENTERTAINMENT</p>
+
+  <p>
+    © 2026 PINKY GAMING.
+    ALL RIGHTS RESERVED.
+  </p>
+
+  <p>MADE WITH ❤️ FOR GAMERS</p>
+
+</footer>
+
+<script>
+
+function toggleMenu() {
+  document.getElementById("navigation")
+  .classList.toggle("show");
+}
+
+function closeMenu() {
+  document.getElementById("navigation")
+  .classList.remove("show");
+}
+
+function updateClock() {
+  let now = new Date();
+
+  document.getElementById("clock").innerHTML =
+  now.toLocaleTimeString();
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+</script>
+
+</body>
+</html>
